@@ -29,4 +29,16 @@ java -jar atlas-1.5.3-standalone.jar
 4. Create new dashboard with graph panel
 5. Query: "filler" and then select something from the dropdowns.
 
+### Prometheus Alert Manager Datasource
+
+Grafana has a docker block for prometheus that includes everything needed to test this datasource.
+
+In Grafana source root folder:
+- `cd docker`
+- `./create_docker_compose.sh prometheus`
+- `docker-compose up`
+- create datasource in Grafana with url: http://127.0.0.1:9093
+- Fill in the severity level fields
+
+
 
