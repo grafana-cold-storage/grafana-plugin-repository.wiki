@@ -25,8 +25,8 @@ java -jar atlas-1.5.3-standalone.jar
 
 1. `cd data/plugins/instana-datasource`
 2. `docker-compose up mountebank`
-3. Create datasource for Instana in Grafana with url: `http://localhost:8010`
+3. Create datasource for Instana in Grafana with url: `http://localhost:8010`. You don't need an API key so just ignore the validation error.
 4. Create new dashboard with graph panel
-5. Query: "filler"
+5. Query: "filler" and then select something from the dropdowns.
 
 
