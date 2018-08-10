@@ -29,6 +29,15 @@ java -jar atlas-1.5.3-standalone.jar
 4. Create new dashboard with graph panel
 5. Query: "filler" and then select something from the dropdowns.
 
+### LinkSmart SensorThings Datasource
+
+1. Use the following docker-compose file to start a SensorThings server (the server implementation is called Gost) with a postgres db with GIS installed:
+
+    https://raw.githubusercontent.com/gost/docker-compose/master/docker-compose.yml (From this [repo](https://github.com/gost/docker-compose))
+2. Test that it is working. The following command should return a json file with an empty array and not an error: `curl http://localhost:8080/v1.0/Things`
+3. Create some data using Postman. Gost has a collection of HTTP commands for Postman that you can use to create sensors, things and data. Import this [collection](https://raw.githubusercontent.com/gost/postman/master/GOST.postman_collection.json) into Postman and run some POST commands to create datapoints.
+4. Create a datasource in Grafana and set this value in the url field: `http://localhost:8080/v1.0`
+ 
 ### Prometheus Alert Manager Datasource
 
 Grafana has a docker block for prometheus that includes everything needed to test this datasource.
