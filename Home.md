@@ -4,6 +4,10 @@
 
 The largest part of the work for reviewing a datasource plugin is setting up the datasource. This is a guide for setting up the different databases needed for testing.
 
+### Akumuli Datasource
+
+There is a test server for akumuli at http://206.189.27.155:8181/ and this is the only setting (URL field) needed to create a datasource connection.
+
 ### Atlas Datasource
 
 To get Atlas running with some sample data:
