@@ -16,6 +16,9 @@ To get Atlas running with some sample data:
 curl -LO https://github.com/Netflix/atlas/releases/download/v1.5.3/atlas-1.5.3-standalone.jar
 java -jar atlas-1.5.3-standalone.jar
 ```
+### Darksky Datasource
+
+See the docs: https://grafana.com/plugins/andig-darksky-datasource
 
 ### DeviceHive
 
