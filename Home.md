@@ -82,6 +82,18 @@ In Grafana source root folder:
     curl -H 'X-Warp10-Token: your_write_token' --data-binary @~/warp10.txt 'http://localhost:8080/api/v0/update'
     ```
 - Use the read token in the Warp10 query editor.
+- Example raw query for Worldmap:
+    ```
+    '[ { "key": "amsterdam", "latitude": 52.3702, "longitude": 4.8952, "name": "Amsterdam", "value": 9 }, { "key": "charleroi", "latitude": 50.4108, "longitude": 4.4446, "name": "Charleroi", "value": 6 }, { "key": "frankfurt", "latitude": 50.110924, "longitude": 8.682127, "name": "Frankfurt", "value": 9 }, { "key": "london", "latitude": 51.503399, "longitude": -0.119519, "name": "London", "value": 12 }, { "key": "paris", "latitude": 48.864716, "longitude": 2.349014, "name": "Paris", "value": 15 } ]'
+    JSON->
+    ```
+- Example query for test data file:
+  - Metric name: some.sensor.model.humidity
+  - Label key: moteId
+  - Label value: 53
+
+
+    
 
 
     
