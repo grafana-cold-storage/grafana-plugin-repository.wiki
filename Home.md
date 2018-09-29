@@ -16,6 +16,14 @@ To get Atlas running with some sample data:
 curl -LO https://github.com/Netflix/atlas/releases/download/v1.5.3/atlas-1.5.3-standalone.jar
 java -jar atlas-1.5.3-standalone.jar
 ```
+
+### Consul Datasource
+
+- Initial agent: `docker run -d --name=dev-consul -e CONSUL_BIND_INTERFACE=eth0 consul`
+- Add more agents with: `docker run -d -e CONSUL_BIND_INTERFACE=eth0 consul agent -dev -join=172.17.0.2`
+- Create a test key value (key: test3, value: 40): `curl -X PUT -d @- http://172.17.0.2:8500/v1/kv/test3 <<< 40`
+- Fill in a dummy value for the token on the Grafana config page.
+
 ### Darksky Datasource
 
 See the docs: https://grafana.com/plugins/andig-darksky-datasource
