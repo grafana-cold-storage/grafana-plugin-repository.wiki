@@ -64,6 +64,11 @@ In Grafana source root folder:
 - create datasource in Grafana with url: http://127.0.0.1:9093
 - Fill in the severity level fields
 
+### Thruk Datasource
+
+- Url: https://demo.thruk.org/thruk/
+- Basic Auth with user: `admin` and password: `admin`
+
 ### Warp10
 
 - Start the docker container for Warp10: `docker run --name warp10 -p 8080:8080 -p 8081:8081 -d -i warp10io/warp10:latest`
