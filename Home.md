@@ -12,6 +12,12 @@ There is a test server for akumuli at http://206.189.27.155:8181/ and this is th
 
 There are a lot of steps (takes 30 minutes to install everything) and requires vagrant and virtualbox. Follow the instructions [here](https://cwiki.apache.org/confluence/display/AMBARI/Quick+Start+for+New+VM+Users).
 
+I had to manually start the start the ambari services after they failed to start the first time when using the cluster wizard.
+
+The url to login into the Ambari website is http://c6801.ambari.apache.org:8080 (where c68 is if you use centos 6.8) but the url for config in Grafana should be:
+
+http://c6801.ambari.apache.org:6188 with basic auth and user `admin` and password `admin.
+
 ### Atlas Datasource
 
 To get Atlas running with some sample data:
