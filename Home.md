@@ -8,6 +8,10 @@ The largest part of the work for reviewing a datasource plugin is setting up the
 
 There is a test server for akumuli at http://206.189.27.155:8181/ and this is the only setting (URL field) needed to create a datasource connection.
 
+### Ambari Datasource
+
+There are a lot of steps (takes 30 minutes to install everything) and requires vagrant and virtualbox. Follow the instructions [here](https://cwiki.apache.org/confluence/display/AMBARI/Quick+Start+for+New+VM+Users).
+
 ### Atlas Datasource
 
 To get Atlas running with some sample data:
