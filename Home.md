@@ -46,6 +46,58 @@ See the docs: https://grafana.com/plugins/andig-darksky-datasource
 4. Copy the access token for the data source
 5. Use the admin console on playground to send commands. Name: test Parameters: {"test": 1} or {"test2": 1}
 
+### GLPI
+
+Use the following docker-compose file:
+
+```docker
+glpi-md:
+  image: mariadb
+  restart: always
+  ports:
+    - "32806:3306"
+  environment:
+    MYSQL_DATABASE: glpi
+    MYSQL_ROOT_PASSWORD: password
+    MYSQL_USER: glpi
+    MYSQL_PASSWORD: password
+  volumes:
+  - glpi-db:/var/lib/mysql
+  - glpi-dblog:/var/log/mysql
+  - glpi-dbetc:/etc/mysql
+
+glpi:
+  image: fjudith/glpi
+  restart: always
+  ports:
+    - "32706:80"
+  volumes:
+    - glpi-files:/var/www/html/files
+    - glpi-plugins:/var/www/html/plugins
+  links:
+    - glpi-md:mysql
+```
+
+1. Then browse to http://localhost:32706 to start the installation wizard. Instructions for that [here](https://glpi-install.readthedocs.io/en/latest/install/wizard.html) if you get stuck.
+
+2. The step where with 3 fields - database, user and password. Database should be `localhost` (or the IP address of the mariadb started with docker-compose e.g. 172.17.0.3). User: `glpi` Password: `password`
+
+3. Then login to the GLPI portal with user: `glpi` password: `glpi`
+
+3. The REST API needs to be enabled in Setup -> General section:
+
+    ![image](https://user-images.githubusercontent.com/434655/48255361-bb6ca480-e40c-11e8-81f8-0c68462338bb.png)
+
+4. Need to enable an API client as well (the first time you need to check the regenerate checkbox for the token):
+
+    ![image](https://user-images.githubusercontent.com/434655/48274207-14efc600-e443-11e8-8a55-87f8bc63af28.png)
+
+5. For the config page in Grafana, you will need the App token that is generated in the previous step and the client token can be generated in the Adminstration->Users section. Find the glpi user, then navigate to the Setting section. Find the API token field, check the regenerate checkbox and save:
+
+    ![image](https://user-images.githubusercontent.com/434655/48274503-c4c53380-e443-11e8-8737-e4de16501a4f.png)
+
+6. Finally, I have only ever got this working using Access mode Browser and using a Cors plugin in Chrome to get around the CORS issues. Then create a ticket and it should show up in Grafana.
+
 ### Instana
 
 1. `cd data/plugins/instana-datasource`
