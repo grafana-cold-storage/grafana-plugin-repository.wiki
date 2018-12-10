@@ -102,9 +102,9 @@ glpi:
 
 1. `cd data/plugins/instana-datasource`
 2. `docker-compose up mountebank`
-3. Create datasource for Instana in Grafana with url: `http://localhost:8010`. You don't need an API key so just ignore the validation error.
-4. Create new dashboard with graph panel
-5. Query: "filler" and then select something from the dropdowns.
+3. Create datasource for Instana in Grafana with url: `http://localhost:8010`. For the API key, fill in the INSTANA_API_TOKEN value from the [local.env](https://github.com/instana/instana-grafana-datasource/blob/master/local.env) file, currently the value is `valid-api-token`
+4. Create a new dashboard with a graph panel
+5. In the Query field, write `filler` and then select something from the dropdowns.
 
 ### LinkSmart SensorThings Datasource
 
