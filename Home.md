@@ -20,11 +20,16 @@ http://c6801.ambari.apache.org:6188 with basic auth and user `admin` and passwor
 
 ### Atlas Datasource
 
-To get Atlas running with some sample data:
+To get Atlas running with some sample data (instructions from [here](https://github.com/Netflix/atlas/wiki/Getting-Started#running-demo-with-memory-storage)):
 
 ```bash
 curl -LO https://github.com/Netflix/atlas/releases/download/v1.5.3/atlas-1.5.3-standalone.jar
-java -jar atlas-1.5.3-standalone.jar
+curl -Lo memory.conf https://raw.githubusercontent.com/Netflix/atlas/v1.5.x/conf/memory.conf
+java -jar atlas-1.5.3-standalone.jar memory.conf
+
+curl -Lo publish-test.sh https://raw.githubusercontent.com/Netflix/atlas/v1.5.x/scripts/publish-test.sh
+chmod 755 publish-test.sh
+./publish-test.sh
 ```
 
 ### Consul Datasource
