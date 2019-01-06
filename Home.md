@@ -133,7 +133,7 @@ In Grafana source root folder:
 
 ### Thruk Datasource
 
-- Url: https://demo.thruk.org/thruk/
+- Url: https://demo.thruk.org/demo/thruk/
 - Basic Auth with user: `admin` and password: `admin`
 
 ### Warp10
