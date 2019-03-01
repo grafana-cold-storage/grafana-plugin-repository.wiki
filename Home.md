@@ -32,6 +32,11 @@ chmod 755 publish-test.sh
 ./publish-test.sh
 ```
 
+### Cognite Data Platform Datasource
+
+- Sign up for an account for their publicdata. Follow the steps here: https://doc.cognitedata.com/quickstart
+- After creating the api key, then use: Project: `publicdata` and the api key created in the previous step.
+
 ### Consul Datasource
 
 - Initial agent: `docker run -d --name=dev-consul -e CONSUL_BIND_INTERFACE=eth0 consul`
