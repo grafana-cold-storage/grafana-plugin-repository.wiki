@@ -124,6 +124,13 @@ glpi:
 2. Test that it is working. The following command should return a json file with an empty array and not an error: `curl http://localhost:8080/v1.0/Things`
 3. Create some data using Postman. Gost has a collection of HTTP commands for Postman that you can use to create sensors, things and data. Import this [collection](https://raw.githubusercontent.com/gost/postman/master/GOST.postman_collection.json) into Postman and run some POST commands to create datapoints.
 4. Create a datasource in Grafana and set this value in the url field: `http://localhost:8080/v1.0`
+
+### Pagerduty Datasource
+
+1. Will need access to our internal Pagerduty account
+2. Create an API key at https://xxx.pagerduty.com/api_keys
+3. Use that key in the datasource config
+4. If you want to filter by service id, the service ids can be found in Pagerduty be looking at the url for a service. E.g. P8CXWJA is the service id for https://xxx.pagerduty.com/services/P8CXWJA
  
 ### Prometheus Alert Manager Datasource
 
