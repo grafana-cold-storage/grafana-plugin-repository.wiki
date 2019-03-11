@@ -116,6 +116,18 @@ glpi:
 4. Create a new dashboard with a graph panel
 5. In the Query field, write `filler` and then select something from the dropdowns.
 
+### Logz.io
+
+1. Make sure you have an account that can create API tokens (not included in the free version).
+2. Create an API Key. Tools -> API Tokens.
+3. Upload some sample apache log data using :
+    ```bash
+    curl http://logzio-elk.s3.amazonaws.com/apache-daily-access.log --output apache-daily-access.log && curl -T apache-daily-access.log https://listener.logz.io:8022/file_upload/<ACCOUNT-TOKEN>/apache-access
+    ```
+    Get the account token from this page: https://app.logz.io/#/dashboard/data-sources/File-UploadcURL
+    (you have to wait a minute or two before the uploaded data shows up)
+4. Use the API token to configure the datasource in Grafana. The index name and daily pattern fields don't seem to matter - they can be anything.
+
 ### LinkSmart SensorThings Datasource
 
 1. Use the following docker-compose file to start a SensorThings server (the server implementation is called Gost) with a postgres db with GIS installed:
