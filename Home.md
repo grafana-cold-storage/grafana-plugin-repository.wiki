@@ -155,6 +155,13 @@ In Grafana source root folder:
 - create datasource in Grafana with url: http://127.0.0.1:9093
 - Fill in the severity level fields
 
+### Skydive Datasource
+
+1. Use docker compose with the [Skydive docker compose file](https://github.com/skydive-project/skydive/blob/master/contrib/docker/docker-compose.yml) and `docker-compose up`
+2. Navigate to http://localhost:8082
+3. You should see one node - your machine. Expand to see all the network interfaces by clicking on the node and then using the expand button (bottom left of the diagram). Choose any interface and then on the right hand side, create a capture. Give the capture a name and choose an interface. After clicking the create button, you should get a query like `G.V().Has('TID', '86adb4c4-0f05-56ee-6ea8-aa1578df14f6')`.
+4. Copy the query into the Skydive datasource in Grafana.
+
 ### Thruk Datasource
 
 - Url: https://demo.thruk.org/demo/thruk/
