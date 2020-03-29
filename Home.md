@@ -162,6 +162,12 @@ In Grafana source root folder:
 3. You should see one node - your machine. Expand to see all the network interfaces by clicking on the node and then using the expand button (bottom left of the diagram). Choose any interface and then on the right hand side, create a capture. Give the capture a name and choose an interface. After clicking the create button, you should get a query like `G.V().Has('TID', '86adb4c4-0f05-56ee-6ea8-aa1578df14f6')`.
 4. Copy the query into the Skydive datasource in Grafana.
 
+### TDEngine
+
+- `docker run -p 6020:6020 tdengine/tdengine:latest`
+- Url: http://localhost:6020
+- Don't need to add user or password
+
 ### Thruk Datasource
 
 - Url: https://demo.thruk.org/demo/thruk/
