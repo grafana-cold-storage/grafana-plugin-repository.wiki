@@ -186,6 +186,10 @@ This will start the QuasarDB db server and rest server in the background, log yo
 
 In the plugin configuration set the `URL` to `http://127.0.0.1:40080` and the `Access` to `Server`. Auth can be skipped and toggle off `Use Secured Cluster` under QuasarDB Details
 
+#### Sample QuasarDB query
+
+`select avg(low), max(high) from btcusd in $__range group by $__interval`
+
 #### Testing Secure Login
 
 ```
