@@ -162,6 +162,40 @@ In Grafana source root folder:
 3. You should see one node - your machine. Expand to see all the network interfaces by clicking on the node and then using the expand button (bottom left of the diagram). Choose any interface and then on the right hand side, create a capture. Give the capture a name and choose an interface. After clicking the create button, you should get a query like `G.V().Has('TID', '86adb4c4-0f05-56ee-6ea8-aa1578df14f6')`.
 4. Copy the query into the Skydive datasource in Grafana.
 
+### QuasarDB
+
+QuasarDB runs in insecure mode which allows for anonymous login, and secure mode which requires a username and secret key.
+
+#### Setting up
+
+A complete environment can be build with docker using the following command.
+
+```
+docker build -t qdb-grafana-example-docker https://github.com/kontrarian/qdb-grafana-example-docker.git
+```
+
+The updated `dist/` folder is included in the plugin git repository so it can be cloned directory to the grafana plugins directory to install it.
+
+#### Testing Anonymous Login
+
+```
+docker run -it -p 40080:40080 qdb-grafana-example-docker
+```
+
+This will start the QuasarDB db server and rest server in the background, log you into bash and print the server url to the console.
+
+In the plugin configuration set the `URL` to `http://127.0.0.1:40080` and the `Access` to `Server`. Auth can be skipped and toggle off `Use Secured Cluster` under QuasarDB Details
+
+#### Testing Secure Login
+
+```
+docker run -it -p 40493:40493 --env QDB_SECURITY=true qdb-grafana-example-docker
+```
+
+This will start the QuasarDB db server and rest server in the background, log you into bash and print the server url and user credentials to the console.
+
+In the plugin configuration set the `URL` to `https://127.0.0.1:40493` and the `Access` to `Server`. Under Auth ensure `Skip TLS Verify` is checked as this demo uses self-signed TLS certificates. Under QuasarDB Details toggle on `User Secured Cluster` and enter the `User name` and `User secret` that were printed to the console when you ran the docker container.
+
 ### TDEngine
 
 - `docker run -p 6020:6020 tdengine/tdengine:latest`
