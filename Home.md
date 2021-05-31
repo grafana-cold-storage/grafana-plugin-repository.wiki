@@ -39,6 +39,7 @@ chmod 755 publish-test.sh
 
 ### Clickhouse data source
 
+Option 1:
 - Use the [docker image on DockerHub](https://hub.docker.com/r/yandex/clickhouse-server/)
 - Start the server: `docker run -d --name test-clickhouse-server --ulimit nofile=262144:262144 yandex/clickhouse-server`
 - Connect to it with the client: `docker run -it --rm --link test-clickhouse-server:clickhouse-server yandex/clickhouse-client --host clickhouse-server`
@@ -50,6 +51,10 @@ chmod 755 publish-test.sh
     Name,
     sum(Value) c)
 FROM test.timeseries`
+
+Option 2:
+- Use the Clickhouse playground - credentials and url here: https://clickhouse.tech/docs/en/getting-started/playground/
+- Create query for the `hits_100m_obfuscated` table in the `datasets` database using the wizard in the query editor and select time range for the year 2013 (2013-06-29 to 2013-08-01)
 
 ### Consul Datasource
 
