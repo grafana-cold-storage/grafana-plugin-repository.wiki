@@ -37,6 +37,20 @@ chmod 755 publish-test.sh
 - Sign up for an account for their publicdata. Follow the steps here: https://doc.cognitedata.com/quickstart
 - After creating the api key, then use: Project: `publicdata` and the api key created in the previous step.
 
+### Clickhouse data source
+
+- Use the [docker image on DockerHub](https://hub.docker.com/r/yandex/clickhouse-server/)
+- Start the server: `docker run -d --name test-clickhouse-server --ulimit nofile=262144:262144 yandex/clickhouse-server`
+- Connect to it with the client: `docker run -it --rm --link test-clickhouse-server:clickhouse-server yandex/clickhouse-client --host clickhouse-server`
+- Create the database: `CREATE DATABASE IF NOT EXISTS test`
+- `USE test`
+- Create the table: `CREATE TABLE test.timeseries (EventDate Date, EventTime DateTime, Name String, Value Int32) ENGINE = MergeTree() ORDER BY EventTime`
+- Insert some data - vary the series name and value in this query: `INSERT INTO test.timeseries(*) VALUES(now(), now(), 'test1', 10)`
+- Query in Grafana: `$columns(
+    Name,
+    sum(Value) c)
+FROM test.timeseries`
+
 ### Consul Datasource
 
 - Initial agent: `docker run -d --name=dev-consul -e CONSUL_BIND_INTERFACE=eth0 consul`
